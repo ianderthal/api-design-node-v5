@@ -1,0 +1,17 @@
+import express from 'express'
+
+// Create Express application
+const app = express()
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'OK',
+    timestamp: new Date().toISOString(),
+    service: 'Haibit Tracker API',
+  })
+})
+
+export { app }
+
+export default app
